@@ -5,6 +5,7 @@
 /*
 	fmt must be the output of PSTR() (PSTR("yo"))
 */
-void bcloggerP(const char* fmt, ...);
+//#define bcloggerP bclogger
+void bclogger(const char* fmt, ...);
 
 #endif // __searob_logger_h__

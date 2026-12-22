@@ -7,17 +7,20 @@
  */
 class SeaRobObject {
 	public:
-  						SeaRobObject();
+  						SeaRobObject(const String &name);
   				virtual ~SeaRobObject();
   		
   		virtual bool 	Init(unsigned long startTime) = 0;			
   		virtual void	ProcessLoop(unsigned long updateTime) = 0;
   			
+  		const String& 	GetName() { return _name; }
+  		
 	private:
   		static int				s_nextId;
   						
 	protected:
 		const int        		_objId;
+		const String          	_name;
 		const unsigned long		_creationTime;
 };
 

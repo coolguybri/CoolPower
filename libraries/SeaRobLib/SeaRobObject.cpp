@@ -9,8 +9,8 @@ int SeaRobObject::s_nextId = 0;
 
 /*
  */
-SeaRobObject::SeaRobObject(): _objId(++s_nextId), _creationTime(millis()) {
-  bcloggerP(PSTR("SeaRobObject [%d]: ctor: creation=%lu"), _objId, _creationTime);
+SeaRobObject::SeaRobObject(const String &name): _objId(++s_nextId), _name(name), _creationTime(millis()) {
+  //bclogger("SeaRobObject [%d:%s]: ctor: creation=%lu", _objId, _name.c_str(), _creationTime);
 }
 
 
@@ -18,6 +18,7 @@ SeaRobObject::SeaRobObject(): _objId(++s_nextId), _creationTime(millis()) {
  */
 SeaRobObject::~SeaRobObject() {
 	unsigned long now = millis();
-	bcloggerP(PSTR("SeaRobObject [%d]: dtor: creation=%lu, deletion=%lu, lifetime=%lu"), 
-		_objId, _creationTime, now, (now - _creationTime));
+	unsigned long duration = (now - _creationTime);
+	bclogger(("SeaRobObject [%d:%s]: dtor: creation=%lu, deletion=%lu, lifetime=%lu"), 
+		_objId, _name.c_str(), _creationTime, now, duration);
 }

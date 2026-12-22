@@ -16,7 +16,7 @@ typedef enum {
 */
 class SeaRob_DRV8871 : public SeaRobObject {
   public:
-        			SeaRob_DRV8871(int pinInput1, int pinInput2);
+        			SeaRob_DRV8871(const String &name, int pinInput1, int pinInput2);
 	 virtual bool 	Init(unsigned long startTime);
      virtual void 	ProcessLoop(unsigned long updateTime);
      

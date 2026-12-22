@@ -17,17 +17,17 @@ typedef void (*onButtonAction) (SeaRobSpringButton *button, long updateTime);
 */
 class SeaRobSpringButton : public SeaRobObject {
   public:
-  				SeaRobSpringButton(String name, int pin, bool useInternalPullUp,
-  							onButtonAction downHandler, onButtonAction upHandler = NULL, void *opaque = NULL);
+  				SeaRobSpringButton(const String &name, int pin, bool useInternalPullUp,
+  							onButtonAction downHandler = NULL, onButtonAction upHandler = NULL, void *opaque = NULL);
   				
   		virtual bool 	Init(unsigned long startTime);
   		virtual void 	ProcessLoop(unsigned long updateTime);
+  		
   		const void * 	GetOpaque() { return _opaque; }
+  		const int		GetPin() { return _pin; }
   		
   private:
-		const String          	_name;
 		const int             	_pin;
-		 
 		const onButtonAction   	_downHandler;
 		const onButtonAction   	_upHandler;
 		const void *          	_opaque;
